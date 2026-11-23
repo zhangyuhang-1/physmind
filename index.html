@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A benchmark research project.">
+    <meta name="theme-color" content="#0c172a">
+    <title>Benchmark</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
+    <script src="benchmark.js" defer></script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="page-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-project-name></span></a>
+        <nav aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#tasks">Tasks</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#resources">Resources</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="project-title">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Benchmark project</p>
+            <h1 id="project-title" data-project-name></h1>
+            <p class="hero-description" id="project-description"></p>
+            <div class="actions">
+              <a class="button primary" href="#tasks">Explore tasks</a>
+              <a class="button secondary" href="#evaluation">View evaluation</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <img src="assets/hero.webp" alt="A sphere above a ramp beside a translucent block and an orange cube" width="1440" height="960" fetchpriority="high">
+            <figcaption>Concept illustration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap content-section overview" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <div class="overview-copy">
+          <p id="overview-copy"></p>
+          <p id="project-team" hidden></p>
+        </div>
+      </section>
+
+      <section class="section-band" id="tasks" aria-labelledby="tasks-title">
+        <div class="wrap content-section">
+          <h2 id="tasks-title">Tasks</h2>
+          <div class="task-tools" id="task-tools" hidden>
+            <label>Search tasks<input id="task-search" type="search" placeholder="Search by name or description"></label>
+            <label>Category<select id="task-category"><option value="">All categories</option></select></label>
+          </div>
+          <p class="sr-only" id="task-status" role="status"></p>
+          <div class="task-grid" id="task-grid"></div>
+          <div class="empty" id="task-empty">
+            <strong id="task-empty-title">Task catalog in preparation</strong>
+            <p id="task-empty-message">Task descriptions and examples will appear here when released.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap content-section" id="evaluation" aria-labelledby="evaluation-title">
+        <h2 id="evaluation-title">Evaluation</h2>
+        <div class="evaluation-grid">
+          <article class="panel">
+            <h3>Protocol</h3>
+            <p id="protocol-copy"></p>
+            <a class="text-link" id="protocol-link" hidden>Read the protocol</a>
+          </article>
+          <article class="panel" id="leaderboard">
+            <h3>Leaderboard</h3>
+            <p id="leaderboard-empty">Results will appear here once they are available.</p>
+            <div class="table-scroll" id="leaderboard-data" hidden>
+              <table>
+                <caption id="leaderboard-caption"></caption>
+                <thead>
+                  <tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col" id="metric-label">Score</th></tr>
+                </thead>
+                <tbody id="leaderboard-rows"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-band resources" id="resources" aria-labelledby="resources-title">
+        <div class="wrap content-section">
+          <h2 id="resources-title">Resources</h2>
+          <ul class="resource-grid" id="resource-grid"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-project-name></span></a>
+        <a id="contact-link" hidden>Contact the team</a>
+      </div>
+    </footer>
+  </body>
+</html>
