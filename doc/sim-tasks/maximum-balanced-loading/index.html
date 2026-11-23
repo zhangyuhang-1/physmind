@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Load as many blocks as possible onto a freely pivoting seesaw while keeping it within 3° of level.">
+  <title>Maximum Balanced Loading</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Maximum Balanced Loading</h1>
+      <p class="doc-lede">Place as many of the 12 blocks as possible on the seesaw while keeping the platform within 3° of level.</p>
+
+      <figure class="doc-demo">
+        <video controls playsinline preload="none" width="960" height="540"
+               aria-label="Expert simulation replay of Maximum Balanced Loading"
+               poster="../../../assets/tasks/maximum-balanced-loading.jpg">
+          <source src="../../../assets/tasks/maximum-balanced-loading.mp4" type="video/mp4">
+          <a href="../../../assets/tasks/maximum-balanced-loading.mp4">Download the replay</a>
+        </video>
+        <figcaption>Expert replay at 7× speed. The replay uses the same scene with an earlier 210-second budget. The current protocol uses 240 seconds.</figcaption>
+      </figure>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Category</dt><dd>Physical Reasoning</dd></div>
+          <div><dt>Episode budget</dt><dd>240 simulation seconds</dd></div>
+          <div><dt>Control rate</dt><dd>20 Hz · 4,800 control steps</dd></div>
+          <div><dt>Task revision</dt><dd><code>free-paired-twelve-peak-count-4min-v7</code></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="detailed-instruction">
+        <h2 id="detailed-instruction">Detailed Instruction</h2>
+        <p>Start with an empty seesaw and 12 flat-bottomed blocks on the table. The blocks come in six matching size pairs and share the same density. The seesaw is 52 cm long and 7.2 cm wide. Its hinge can tilt from the first control step.</p>
+        <ol>
+          <li>Pick up blocks from the table and place them on either side of the seesaw. Use the observed tilt to decide where to put the next block.</li>
+          <li>Place each block fully within the platform boundary and in direct contact with the deck. Use a single layer and keep the robot and external supports clear when scoring.</li>
+          <li>Rearrange blocks as needed to increase the count while the platform is within 3° of level. The episode ends automatically at the step limit.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The evaluator checks the scene at every control step. If the tilt is within ±3° and the deck and its loads are free of robot contact, external support, stacking, and bracing, the step earns <strong>100 × counted blocks ÷ 12</strong>. Every other step earns zero.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>Example scores at valid control steps</caption>
+            <thead><tr><th scope="col">Counted blocks</th><th scope="col">Score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0</th><td>0</td></tr>
+              <tr><th scope="row">6</th><td>50</td></tr>
+              <tr><th scope="row">12</th><td>100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The episode score is the highest step score. A single qualifying step establishes the score, which is retained if the seesaw later tilts or drops a block.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

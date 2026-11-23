@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Benchmark documentation, usage, and task catalog.">
+  <title>Documentation</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="doc.css">
+  <script src="../benchmark.js" defer></script>
+  <script src="doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="./" aria-current="page">Documentation</a>
+        <a href="../#tasks">Tasks</a>
+        <a href="../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <h1>Documentation</h1>
+      <p class="doc-lede">Browse the benchmark tasks and their evaluation rules.</p>
+
+      <section aria-labelledby="usage">
+        <h2 id="usage">Usage</h2>
+        <h3 id="install">Install &amp; Download</h3>
+        <p>Browse the task specifications and demonstration in the <a href="sim-tasks/">simulation task catalog</a>. Check the <a href="../#resources">project resources</a> for code and dataset release links.</p>
+        <h3 id="configurations">Configurations</h3>
+        <p>Each task page specifies its scene, robot, operation budget, and scoring criteria. Use the same task revision and episode budget when comparing runs.</p>
+        <h3 id="quick-evaluation">Quick Evaluation</h3>
+        <ol>
+          <li>Select a scenario from the <a href="sim-tasks/">simulation task catalog</a>.</li>
+          <li>Read the task instruction and record the environment revision and episode budget.</li>
+          <li>Apply the task’s scoring rule and report the score with the configuration used.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="common-issues">
+        <h2 id="common-issues">Common Issues</h2>
+        <h3>Episode time and wall-clock time</h3>
+        <p>For Maximum Balanced Loading, the time limit is measured in simulation control steps. Model inference pauses the simulation.</p>
+        <h3>Final state and best score</h3>
+        <p>Maximum Balanced Loading keeps the highest valid score observed during the episode. Use the recorded peak score when reporting results.</p>
+      </section>
+
+      <section aria-labelledby="real-robot-tasks">
+        <h2 id="real-robot-tasks">Real Robot Tasks</h2>
+        <p>The published task catalog currently covers <a href="sim-tasks/">simulation tasks</a>.</p>
+      </section>
+
+      <section aria-labelledby="community">
+        <h2 id="community">Community</h2>
+        <p>Report documentation corrections or ask a question through the <a href="https://github.com/zhangyuhang-1/physmind/issues">project issue tracker</a>.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

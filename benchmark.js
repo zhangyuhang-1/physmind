@@ -10,7 +10,13 @@ globalThis.benchmark = {
     data: "",
   },
   tasks: [
-    // { name: "Task name", category: "Category", description: "Task description", url: "https://…" },
+    {
+      name: "Maximum Balanced Loading",
+      category: "Physical Reasoning",
+      platform: "Simulation",
+      description: "Load as many of the 12 blocks as possible across both sides of a freely pivoting seesaw while keeping its tilt within 3°.",
+      url: "doc/sim-tasks/maximum-balanced-loading/",
+    },
   ],
   evaluation: {
     description: "",
