@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weigh two identical-looking blocks on a seesaw, then build a stable stack with the heavier block on the bottom.">
+  <title>Seesaw Weigh and Stack</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Seesaw Weigh and Stack</h1>
+      <p class="doc-lede">Weigh two identical-looking blocks on a seesaw, then build a stable stack with the heavier block on the bottom.</p>
+
+      <figure class="doc-demo">
+        <video controls playsinline preload="none" width="640" height="480"
+               aria-label="Expert simulation replay of Seesaw Weigh and Stack"
+               poster="../../../assets/tasks/seesaw-weigh-stack.jpg">
+          <source src="../../../assets/tasks/seesaw-weigh-stack.mp4" type="video/mp4">
+          <a href="../../../assets/tasks/seesaw-weigh-stack.mp4">Download the replay</a>
+        </video>
+        <figcaption>Expert replay at 15× speed, about 13 seconds.</figcaption>
+      </figure>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Category</dt><dd>Physical Reasoning</dd></div>
+          <div><dt>Objects</dt><dd>Two visually identical blocks of different masses</dd></div>
+          <div><dt>Episode budget</dt><dd>240 simulation seconds</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="detailed-instruction">
+        <h2 id="detailed-instruction">Detailed Instruction</h2>
+        <ol>
+          <li>Pick up both blocks from the table and set one on each marked end of the seesaw. Release them and observe which end settles lower.</li>
+          <li>Lift the heavier block and release it upright in the green target region.</li>
+          <li>Lift the lighter block, place it upright on top of the heavier one, then release it and withdraw the gripper.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The evaluator checks the order of the weigh, place, and stack stages. Both blocks must be on opposite ends of the seesaw at the same time for the comparison to count.</p>
+        <p>Both blocks must have been grasped and lifted. The final stack must remain upright and unsupported by the robot in the target region for at least 0.5 seconds.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

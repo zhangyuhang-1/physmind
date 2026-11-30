@@ -73,7 +73,6 @@ summary:focus-visible { outline: 3px solid #3185e4; outline-offset: 3px; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   border-radius: .6rem;
   background: var(--navy);
 }

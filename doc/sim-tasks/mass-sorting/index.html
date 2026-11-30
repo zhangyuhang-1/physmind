@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sort five metal cubes by mass, with the heaviest on the left and the lightest on the right.">
+  <title>Metal Cube Mass Sorting</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Metal Cube Mass Sorting</h1>
+      <p class="doc-lede">Sort five metal cubes by mass, with the heaviest on the left and the lightest on the right.</p>
+
+      <figure class="doc-demo">
+        <video controls playsinline preload="none" width="1280" height="720"
+               aria-label="Expert simulation replay of Metal Cube Mass Sorting"
+               poster="../../../assets/tasks/mass-sorting.jpg">
+          <source src="../../../assets/tasks/mass-sorting.mp4" type="video/mp4">
+          <a href="../../../assets/tasks/mass-sorting.mp4">Download the replay</a>
+        </video>
+        <figcaption>Expert replay at 11× speed, about 13 seconds.</figcaption>
+      </figure>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Category</dt><dd>Physical Reasoning</dd></div>
+          <div><dt>Objects</dt><dd>Aluminum, zinc, iron, silver, and copper cubes</dd></div>
+          <div><dt>Episode budget</dt><dd>160 simulation seconds</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="detailed-instruction">
+        <h2 id="detailed-instruction">Detailed Instruction</h2>
+        <ol>
+          <li>Compare the masses of the five solid cubes. Their sizes and material densities both vary.</li>
+          <li>Place the cubes in the five marked regions in descending order of mass from left to right.</li>
+          <li>Release each cube and leave it resting fully within its region on the table.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>Each cube earns 20 points when it rests in the correct region, clear of the robot and stable for at least 0.6 seconds. Five correct placements earn 100 points.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

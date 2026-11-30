@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use a handheld stick to move a block into a target region beyond the robot’s reach.">
+  <title>Tool Push</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Tool Push</h1>
+      <p class="doc-lede">Use a handheld stick to move a block into a target region beyond the robot’s reach.</p>
+
+      <figure class="doc-demo">
+        <video controls playsinline preload="none" width="640" height="480"
+               aria-label="Expert simulation replay of Tool Push"
+               poster="../../../assets/tasks/tool-push.jpg">
+          <source src="../../../assets/tasks/tool-push.mp4" type="video/mp4">
+          <a href="../../../assets/tasks/tool-push.mp4">Download the replay</a>
+        </video>
+        <figcaption>Expert replay at 5× speed, about 14 seconds.</figcaption>
+      </figure>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Category</dt><dd>Physical Reasoning</dd></div>
+          <div><dt>Tool</dt><dd>70 cm stick</dd></div>
+          <div><dt>Episode budget</dt><dd>160 simulation seconds</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="detailed-instruction">
+        <h2 id="detailed-instruction">Detailed Instruction</h2>
+        <ol>
+          <li>Grasp the stick and lift it clear of the table.</li>
+          <li>Use the stick to push the block into the green target. The robot’s hand and arm must stay clear of the block.</li>
+          <li>Withdraw the stick and leave the block upright and stable inside the target.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>A successful run includes at least 10 cm of motion driven by the stick. The block must rest entirely within the target, upright and low-speed for at least 0.5 seconds after the tool is withdrawn.</p>
+        <p>Direct contact between the robot and the block, or dropping the block off the table, fails the run.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

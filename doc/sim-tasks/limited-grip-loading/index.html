@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use two grip mats to keep three cargo blocks stable on a platform that tilts to 30°.">
+  <title>Limited-Grip Loading</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Limited-Grip Loading</h1>
+      <p class="doc-lede">Use two grip mats to keep three cargo blocks stable on a platform that tilts to 30°.</p>
+
+      <figure class="doc-demo">
+        <video controls playsinline preload="none" width="1280" height="720"
+               aria-label="Expert simulation replay of Limited-Grip Loading"
+               poster="../../../assets/tasks/limited-grip-loading.jpg">
+          <source src="../../../assets/tasks/limited-grip-loading.mp4" type="video/mp4">
+          <a href="../../../assets/tasks/limited-grip-loading.mp4">Download the replay</a>
+        </video>
+        <figcaption>Expert replay at 18× speed, about 12 seconds.</figcaption>
+      </figure>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Category</dt><dd>Physical Reasoning</dd></div>
+          <div><dt>Resources</dt><dd>Three cargo blocks and two grip mats</dd></div>
+          <div><dt>Tilt test</dt><dd>0–30° over 10 seconds, followed by a 1-second hold</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="detailed-instruction">
+        <h2 id="detailed-instruction">Detailed Instruction</h2>
+        <ol>
+          <li>Choose which cargo blocks to place on the two grip mats. The blocks differ in mass, shape, and friction against the bare platform.</li>
+          <li>Place the blocks on the platform and choose their orientations to reduce sliding and tipping. Each block must stand on its own support.</li>
+          <li>Submit the arrangement and withdraw the robot. The platform then tips and holds at the target angle.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The score is the mass-weighted average of the cargo blocks’ first instability angles, expressed as a percentage of 30°. A block that stays stable through the test earns the full 30° for its contribution. An unloaded block contributes 0°.</p>
+        <p>Sliding, tipping, or falling determines the first instability angle. Stacking, bracing, or robot support during the test invalidates the submission.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

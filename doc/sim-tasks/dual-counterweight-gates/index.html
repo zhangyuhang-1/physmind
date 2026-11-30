@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open two gates in sequence with counterweights, then return the green target block to the starting goal.">
+  <title>Dual Counterweight Gates</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Dual Counterweight Gates</h1>
+      <p class="doc-lede">Open two gates in sequence with counterweights, then return the green target block to the starting goal.</p>
+
+      <figure class="doc-demo">
+        <video controls playsinline preload="none" width="1280" height="720"
+               aria-label="Expert simulation replay of Dual Counterweight Gates"
+               poster="../../../assets/tasks/dual-counterweight-gates.jpg">
+          <source src="../../../assets/tasks/dual-counterweight-gates.mp4" type="video/mp4">
+          <a href="../../../assets/tasks/dual-counterweight-gates.mp4">Download the replay</a>
+        </video>
+        <figcaption>Expert replay at 11× speed, about 13 seconds.</figcaption>
+      </figure>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Category</dt><dd>Physical Reasoning</dd></div>
+          <div><dt>Counterweights</dt><dd>Four unlabeled blocks of equal density and different sizes</dd></div>
+          <div><dt>Episode budget</dt><dd>240 simulation seconds</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="detailed-instruction">
+        <h2 id="detailed-instruction">Detailed Instruction</h2>
+        <ol>
+          <li>Choose one counterweight and place it on the first gate’s tray. Wait for the gate to open and settle.</li>
+          <li>Choose a remaining counterweight for the second gate. Leave both counterweights in place to keep the passage open.</li>
+          <li>Reach through the passage, grasp and lift the green block, then carry it back and release it in the starting goal.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>Opening the first gate, opening the second gate, grasping and lifting the target, and releasing it stably in the goal each earn 25 points. The maximum score is 100.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
