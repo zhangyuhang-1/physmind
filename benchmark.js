@@ -2,7 +2,7 @@
 globalThis.benchmark = {
   name: "Physmind",
   description: "Explore the benchmark’s tasks, evaluation protocol, and results.",
-  overview: "",
+  overview: "Physmind is a benchmark for evaluating how well models understand and reason about the physical world. Its simulated robotics tasks test whether models can apply that understanding to problems involving balance, mass, friction, and motion.",
   team: [],
   resources: {
     paper: "",
