@@ -1,8 +1,11 @@
 // Edit this file to update the benchmark website.
 globalThis.benchmark = {
   name: "Physmind",
-  description: "Explore the benchmark’s tasks, evaluation protocol, and results.",
-  overview: "Physmind is a benchmark for evaluating how well models understand and reason about the physical world. Its simulated robotics tasks test whether models can apply that understanding to problems involving balance, mass, friction, and motion.",
+  description: "A benchmark that tests how well AI models understand the physical world and use that understanding to act in simulated robotics tasks.",
+  overview: [
+    "Can a model tell which of two identical-looking blocks is heavier, lift a loaded basket without tipping it, or predict where a rolling cup will go? These tasks test physical reasoning through the decisions a model makes while controlling a simulated robot.",
+    "The tasks cover balance and center of mass, mass and density, motion and timing, support and friction, and tools and mechanisms. Each task page explains the objective and scoring rules and includes a simulation replay.",
+  ].join("\n\n"),
   team: [],
   resources: {
     paper: "",
