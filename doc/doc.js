@@ -22,6 +22,16 @@ function docElement(tag, text) {
   return node;
 }
 
+const taskSpecs = document.querySelector(".doc-specs");
+if (taskSpecs) {
+  const currentTask = benchmark.tasks.find(({ url }) => url && new URL(url, projectRoot).pathname === currentPath);
+  if (currentTask?.category) {
+    const category = docElement("div");
+    category.append(docElement("dt", "Category"), docElement("dd", currentTask.category));
+    taskSpecs.prepend(category);
+  }
+}
+
 function docLink(label, path, markCurrent = false) {
   const node = docElement("a", label);
   const url = new URL(path, projectRoot);
@@ -56,7 +66,8 @@ function navigationPanel(label, contents, open) {
 const directory = docElement("nav");
 directory.setAttribute("aria-label", "Documentation directory");
 const simulation = directoryGroup("Simulation Tasks", [["Overview", "doc/sim-tasks/"]]);
-for (const [category, tasks] of taskGroups) {
+const sortedTaskGroups = [...taskGroups].sort(([first], [second]) => first.localeCompare(second));
+for (const [category, tasks] of sortedTaskGroups) {
   simulation.append(directoryGroup(category, tasks.map(({ name, url }) => [name, url]), "h3"));
 }
 
@@ -88,7 +99,7 @@ document.querySelector("[data-doc-toc]").append(navigationPanel("On this page", 
 
 const catalog = document.querySelector("[data-simulation-catalog]");
 if (catalog) {
-  for (const [category, tasks] of taskGroups) {
+  for (const [category, tasks] of sortedTaskGroups) {
     const section = docElement("section");
     section.append(docElement("h3", category));
     const list = docElement("ul");
