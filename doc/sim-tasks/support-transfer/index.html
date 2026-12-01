@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replace two stands with a single support while keeping a grocery display balanced.">
+  <title>Replace the Display Tray Supports</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Replace the Display Tray Supports</h1>
+      <p class="doc-lede">Replace two stands with a single support while keeping a grocery display balanced.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-loads-2" name="layout" open>
+          <summary>Coffee and tuna cans</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Coffee and tuna cans" poster="../../../assets/demos/support-transfer/loads-2.webp">
+              <source src="../../../assets/demos/support-transfer/loads-2.mp4" type="video/mp4">
+              <a href="../../../assets/demos/support-transfer/loads-2.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Coffee and tuna cans · 26.90 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Support placed 5 cm too far left</summary>
+            <p>Once both red stands clear the board, it tips about 22° toward the tuna can. The coffee can falls onto its side and rolls downhill.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Support placed 5 cm too far left" poster="../../../assets/demos/support-transfer/failure-off-center.webp">
+                <source src="../../../assets/demos/support-transfer/failure-off-center.mp4" type="video/mp4">
+                <a href="../../../assets/demos/support-transfer/failure-off-center.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Support placed 5 cm too far left · 26.30 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-loads-1" name="layout">
+          <summary>Coffee can</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Coffee can" poster="../../../assets/demos/support-transfer/loads-1.webp">
+              <source src="../../../assets/demos/support-transfer/loads-1.mp4" type="video/mp4">
+              <a href="../../../assets/demos/support-transfer/loads-1.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Coffee can · 27.70 s at real speed</figcaption>
+          </figure>
+        </details>
+        <details class="doc-layout-replay" id="layout-loads-3" name="layout">
+          <summary>Coffee can, tuna can and gelatin box</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Coffee can, tuna can and gelatin box" poster="../../../assets/demos/support-transfer/loads-3.webp">
+              <source src="../../../assets/demos/support-transfer/loads-3.mp4" type="video/mp4">
+              <a href="../../../assets/demos/support-transfer/loads-3.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Coffee can, tuna can and gelatin box · 25.80 s at real speed</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Replace the two red stands with the blue one. Keep the groceries balanced on the display tray.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>A wooden tray rests on two red stands. A coffee can, a tuna can and a box of gelatin have different masses. The three layouts use one, two or all three groceries, which shifts where the blue stand needs to go.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>60 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>Both red stands must reach the green parking areas and leave the tray resting on the blue stand alone. With the robot clear, the tray must stay steady within 4° of level for one second, with the groceries upright and in place.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Take a red book off a shelf without toppling the books beside it.">
+  <title>Remove the Red Book</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Remove the Red Book</h1>
+      <p class="doc-lede">Take a red book off a shelf without toppling the books beside it.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-shelf-book-left" name="layout" open>
+          <summary>Left neighbor leans on the red book</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Left neighbor leans on the red book" poster="../../../assets/demos/shelf-book/shelf-book-left.webp">
+              <source src="../../../assets/demos/shelf-book/shelf-book-left.mp4" type="video/mp4">
+              <a href="../../../assets/demos/shelf-book/shelf-book-left.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Left neighbor leans on the red book · 11.65 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Pulling the red book first</summary>
+            <p>The arm pulls the red book before steadying its leaning neighbor. As the gap opens, the neighboring book tips into it.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Pulling the red book first" poster="../../../assets/demos/shelf-book/failure-pull-before-support.webp">
+                <source src="../../../assets/demos/shelf-book/failure-pull-before-support.mp4" type="video/mp4">
+                <a href="../../../assets/demos/shelf-book/failure-pull-before-support.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Pulling the red book first · 6.90 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-shelf-book-clear" name="layout">
+          <summary>Books standing independently</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Books standing independently" poster="../../../assets/demos/shelf-book/shelf-book-clear.webp">
+              <source src="../../../assets/demos/shelf-book/shelf-book-clear.mp4" type="video/mp4">
+              <a href="../../../assets/demos/shelf-book/shelf-book-clear.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Books standing independently · 7.05 s at real speed</figcaption>
+          </figure>
+        </details>
+        <details class="doc-layout-replay" id="layout-shelf-book-right" name="layout">
+          <summary>Right neighbor leans on the red book</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Right neighbor leans on the red book" poster="../../../assets/demos/shelf-book/shelf-book-right.webp">
+              <source src="../../../assets/demos/shelf-book/shelf-book-right.mp4" type="video/mp4">
+              <a href="../../../assets/demos/shelf-book/shelf-book-right.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Right neighbor leans on the red book · 11.75 s at real speed</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Take the red book off the shelf while keeping the other books standing.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>Five hardbacks stand on an open shelf. In one layout the red book has a gap on either side. In the other two, a book leans against it from the left or right and may need to be steadied before the red book is pulled free.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>30 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The robot must grasp the red book and keep it completely clear of the shelf for 0.75 seconds. The four other books must stay on the shelf throughout, each within 35° of upright.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>

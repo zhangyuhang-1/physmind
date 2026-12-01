@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move a dustpan into the path of a paper cup rolling on its side.">
+  <title>Catch a Rolling Cup</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Catch a Rolling Cup</h1>
+      <p class="doc-lede">Move a dustpan into the path of a paper cup rolling on its side.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-catch-cup" name="layout" open>
+          <summary>Intercept a tapered paper cup</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Intercept a tapered paper cup" poster="../../../assets/demos/catch-cup/catch-cup.webp">
+              <source src="../../../assets/demos/catch-cup/catch-cup.mp4" type="video/mp4">
+              <a href="../../../assets/demos/catch-cup/catch-cup.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Intercept a tapered paper cup · 1.75 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Moving the dustpan to the wrong side</summary>
+            <p>The rolling cup curves away from the dustpan. It passes beside the opening.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Moving the dustpan to the wrong side" poster="../../../assets/demos/catch-cup/failure-wrong-side.webp">
+                <source src="../../../assets/demos/catch-cup/failure-wrong-side.mp4" type="video/mp4">
+                <a href="../../../assets/demos/catch-cup/failure-wrong-side.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Moving the dustpan to the wrong side · 4.00 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Catch the rolling cup in the dustpan.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>The cup curves as it rolls because its rim is wider than its base. The replay uses a cup whose rim diameter is 12 mm larger. Cup orientation, taper and starting speed can vary across trials.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>13 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The moving cup must cross the open front of the dustpan, make contact inside, and settle there for 0.5 seconds. Touching the cup with the robot or losing it off the table ends the trial.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>

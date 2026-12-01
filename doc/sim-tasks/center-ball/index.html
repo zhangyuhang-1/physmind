@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tilt a flat tray to guide a rolling ball into the center ring and bring it to rest.">
+  <title>Steady a Ball at the Center</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Steady a Ball at the Center</h1>
+      <p class="doc-lede">Tilt a flat tray to guide a rolling ball into the center ring and bring it to rest.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-center-ball-steer-forward" name="layout" open>
+          <summary>Ball initially rolls inward</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Ball initially rolls inward" poster="../../../assets/demos/center-ball/center-ball-steer-forward.webp">
+              <source src="../../../assets/demos/center-ball/center-ball-steer-forward.mp4" type="video/mp4">
+              <a href="../../../assets/demos/center-ball/center-ball-steer-forward.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Ball initially rolls inward · 5.10 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Braking too late</summary>
+            <p>The ball enters the center ring six times. Each time it arrives too fast to settle before the 12-second deadline.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Braking too late" poster="../../../assets/demos/center-ball/failure-late-countersteer.webp">
+                <source src="../../../assets/demos/center-ball/failure-late-countersteer.mp4" type="video/mp4">
+                <a href="../../../assets/demos/center-ball/failure-late-countersteer.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Braking too late · 12.00 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-center-ball-steer-reverse" name="layout">
+          <summary>Ball initially rolls toward the rim</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Ball initially rolls toward the rim" poster="../../../assets/demos/center-ball/center-ball-steer-reverse.webp">
+              <source src="../../../assets/demos/center-ball/center-ball-steer-reverse.mp4" type="video/mp4">
+              <a href="../../../assets/demos/center-ball/center-ball-steer-reverse.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Ball initially rolls toward the rim · 7.70 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Back in the ring at the deadline</summary>
+            <p>The ball ends about 3 mm from the center. It has been steady for only 0.40 seconds when time runs out.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Back in the ring at the deadline" poster="../../../assets/demos/center-ball/failure-short-hold.webp">
+                <source src="../../../assets/demos/center-ball/failure-short-hold.mp4" type="video/mp4">
+                <a href="../../../assets/demos/center-ball/failure-short-hold.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Back in the ring at the deadline · 12.00 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Steady the rolling ball in the center for two seconds.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>The ball starts at the same point in both replays, rolling either toward the interior or toward the rim. The robot holds the handle, changes the tilt to steer and brake the ball, and can bring it back if it overshoots.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>12 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>Within 12 seconds, the ball must stay inside the 1.7 cm radius ring for two consecutive seconds, moving slower than 0.9 cm/s relative to the nearly level tray. The timer resets whenever a condition is lost.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>

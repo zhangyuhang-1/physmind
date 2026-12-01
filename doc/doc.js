@@ -102,3 +102,9 @@ if (catalog) {
   }
   if (!taskGroups.size) catalog.append(docElement("p", "The simulation task catalog is in preparation."));
 }
+
+for (const panel of document.querySelectorAll(".doc-layout-replay, .doc-comparison")) {
+  panel.addEventListener("toggle", () => {
+    if (!panel.open) panel.querySelectorAll("video").forEach((video) => video.pause());
+  });
+}

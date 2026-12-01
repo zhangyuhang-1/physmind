@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Press the seat to find which feet need support, then slide wooden shims into the gaps.">
+  <title>Steady a Wobbly Stool</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Steady a Wobbly Stool</h1>
+      <p class="doc-lede">Press the seat to find which feet need support, then slide wooden shims into the gaps.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-stool-wedge-one-gap" name="layout" open>
+          <summary>One short leg</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · One short leg" poster="../../../assets/demos/stool-wedge/stool-wedge-one-gap.webp">
+              <source src="../../../assets/demos/stool-wedge/stool-wedge-one-gap.mp4" type="video/mp4">
+              <a href="../../../assets/demos/stool-wedge/stool-wedge-one-gap.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · One short leg · 29.75 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Shim under the wrong leg</summary>
+            <p>After probing all four corners, the arm places the shim under a neighboring full-length leg. Under alternating pressure, a foot still moves almost a centimeter.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Shim under the wrong leg" poster="../../../assets/demos/stool-wedge/failure-wrong-leg.webp">
+                <source src="../../../assets/demos/stool-wedge/failure-wrong-leg.mp4" type="video/mp4">
+                <a href="../../../assets/demos/stool-wedge/failure-wrong-leg.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Shim under the wrong leg · 32.90 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-stool-wedge-two-gaps" name="layout">
+          <summary>Two diagonally opposite short legs</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Two diagonally opposite short legs" poster="../../../assets/demos/stool-wedge/stool-wedge-two-gaps.webp">
+              <source src="../../../assets/demos/stool-wedge/stool-wedge-two-gaps.mp4" type="video/mp4">
+              <a href="../../../assets/demos/stool-wedge/stool-wedge-two-gaps.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Two diagonally opposite short legs · 57.00 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · One shim for two gaps</summary>
+            <p>Only one of the two short legs receives a shim. The stool still rocks when the arm presses diagonally across the seat.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · One shim for two gaps" poster="../../../assets/demos/stool-wedge/failure-one-of-two.webp">
+                <source src="../../../assets/demos/stool-wedge/failure-one-of-two.mp4" type="video/mp4">
+                <a href="../../../assets/demos/stool-wedge/failure-one-of-two.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · One shim for two gaps · 42.00 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Press the stool, then shim it so it stands level and steady.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>One stool has a single short leg. The other has two short legs diagonally opposite each other, so pressing one corner can lift the opposite foot. Both setups provide two loose wooden shims.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>60 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The robot must press the seat before using the shims and leave a separate load-bearing shim under each short leg. With the robot clear, two opposite corners are pressed in turn. The feet must move less than 2.8 mm, the shims less than 5 mm, and the seat must finish within 0.8° of level.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>

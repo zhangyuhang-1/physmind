@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lift a teapot off its tray while keeping both teacups upright.">
+  <title>Remove the Teapot</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Remove the Teapot</h1>
+      <p class="doc-lede">Lift a teapot off its tray while keeping both teacups upright.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-teapot-tray-overhang" name="layout" open>
+          <summary>Teapot counterbalances the overhang</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Teapot counterbalances the overhang" poster="../../../assets/demos/teapot-tray/teapot-tray-overhang.webp">
+              <source src="../../../assets/demos/teapot-tray/teapot-tray-overhang.mp4" type="video/mp4">
+              <a href="../../../assets/demos/teapot-tray/teapot-tray-overhang.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Teapot counterbalances the overhang · 13.80 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Lifting the counterweight first</summary>
+            <p>The arm lifts the teapot while the cups are still beyond the edge of the table. The tray tips and a cup topples.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Lifting the counterweight first" poster="../../../assets/demos/teapot-tray/failure-lift-from-overhang.webp">
+                <source src="../../../assets/demos/teapot-tray/failure-lift-from-overhang.mp4" type="video/mp4">
+                <a href="../../../assets/demos/teapot-tray/failure-lift-from-overhang.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Lifting the counterweight first · 6.15 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-teapot-tray-supported" name="layout">
+          <summary>Table supports the cups</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Table supports the cups" poster="../../../assets/demos/teapot-tray/teapot-tray-supported.webp">
+              <source src="../../../assets/demos/teapot-tray/teapot-tray-supported.mp4" type="video/mp4">
+              <a href="../../../assets/demos/teapot-tray/teapot-tray-supported.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Table supports the cups · 7.05 s at real speed</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Take the teapot off the tray while keeping the cups upright.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>The tray extends over the edge of the table. With a short overhang both cups are supported from below. With a longer overhang the teapot counterbalances the cups, so the robot first slides the tray back onto the table.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>32.5 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The robot must grasp the teapot and move it beyond the tray. Both cups must stay on the tray and within 30° of upright throughout, and the tray must finish nearly level at tabletop height for 0.7 seconds.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>

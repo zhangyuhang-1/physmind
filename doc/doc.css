@@ -104,3 +104,23 @@ summary:focus-visible { outline: 3px solid #3185e4; outline-offset: 3px; }
 @media (max-width: 29rem) {
   .doc-layout { grid-template-areas: "sidebar" "toc" "main"; grid-template-columns: minmax(0, 1fr); }
 }
+
+.doc-layout-replay {
+  border-bottom: 1px solid var(--line);
+  padding-block: .6rem;
+}
+.doc-layout-replay > summary,
+.doc-comparison > summary {
+  cursor: pointer;
+  padding-block: .25rem;
+  color: var(--blue);
+  font-weight: 680;
+}
+.doc-layout-replay .doc-demo { margin-block: .5rem .75rem; }
+.doc-comparison {
+  border-left: 2px solid var(--line);
+  margin-block: .5rem;
+  padding-left: .8rem;
+}
+.doc-comparison > summary, .doc-media-credit { font-size: .9rem; }
+.doc-main .doc-media-credit { margin-top: 1.5rem; }

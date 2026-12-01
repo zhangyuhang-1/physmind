@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hang a picture by its cord, let it settle, then pick it up again to correct the tilt.">
+  <title>Straighten a Hanging Picture</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Straighten a Hanging Picture</h1>
+      <p class="doc-lede">Hang a picture by its cord, let it settle, then pick it up again to correct the tilt.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-level-frame-correct-left" name="layout" open>
+          <summary>Left edge hangs low</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Left edge hangs low" poster="../../../assets/demos/level-frame/level-frame-correct-left.webp">
+              <source src="../../../assets/demos/level-frame/level-frame-correct-left.mp4" type="video/mp4">
+              <a href="../../../assets/demos/level-frame/level-frame-correct-left.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Left edge hangs low · 30.15 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Left start, small adjustment</summary>
+            <p>The frame hangs with its left edge low. The arm shifts it only 30% as far as in the expert run. After release it still tilts by 18.7°.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Left start, small adjustment" poster="../../../assets/demos/level-frame/failure-undercorrect-left.webp">
+                <source src="../../../assets/demos/level-frame/failure-undercorrect-left.mp4" type="video/mp4">
+                <a href="../../../assets/demos/level-frame/failure-undercorrect-left.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Left start, small adjustment · 27.00 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-level-frame-correct-right" name="layout">
+          <summary>Right edge hangs low</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Right edge hangs low" poster="../../../assets/demos/level-frame/level-frame-correct-right.webp">
+              <source src="../../../assets/demos/level-frame/level-frame-correct-right.mp4" type="video/mp4">
+              <a href="../../../assets/demos/level-frame/level-frame-correct-right.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Right edge hangs low · 39.15 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Right start, small adjustment</summary>
+            <p>The right edge hangs low. After a small adjustment and a second release, the frame settles back into a 19.2° tilt.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Right start, small adjustment" poster="../../../assets/demos/level-frame/failure-undercorrect-right.webp">
+                <source src="../../../assets/demos/level-frame/failure-undercorrect-right.mp4" type="video/mp4">
+                <a href="../../../assets/demos/level-frame/failure-undercorrect-right.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Right start, small adjustment · 29.70 s at real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Hang the picture, then straighten it after it settles.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>An oak frame starts on the table to the left or right of a wall hook. After the first release, one edge hangs low. The robot can see which way the frame tilts, lift it to take weight off the cord, then shift and lower it again.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>50 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>With the gripper clear and the cord bearing the weight, the frame must hang within 3.4° of level and remain steady for 0.8 seconds. A level first release is recorded separately. Both expert replays show the robot regrasping and straightening a visibly tilted frame.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>
