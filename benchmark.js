@@ -119,6 +119,13 @@ globalThis.benchmark = {
       url: "doc/sim-tasks/paper-spindle/",
     },
     {
+      name: "Retrieve a Ball from a Turntable",
+      category: "Tools & Mechanisms",
+      platform: "Simulation",
+      description: "Turn a covered disk by its knobs to align a ball with the pickup hole, then place the ball in the tray.",
+      url: "doc/sim-tasks/turntable-ball/",
+    },
+    {
       name: "Remove the Teapot",
       category: "Balance & Center of Mass",
       platform: "Simulation",

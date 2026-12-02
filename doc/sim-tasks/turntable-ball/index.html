@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn a covered disk by its knobs to align a ball with the pickup hole, then place the ball in the tray.">
+  <title>Retrieve a Ball from a Turntable</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js?v=de471e6117e9" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Retrieve a Ball from a Turntable</h1>
+      <p class="doc-lede">Turn a covered disk by its knobs to align a ball with the pickup hole, then place the ball in the tray.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-main" name="layout" open>
+          <summary>Forward 100° · Two knobs</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Forward 100° · Two knobs" poster="../../../assets/demos/turntable-ball/main.webp">
+              <source src="../../../assets/demos/turntable-ball/main.mp4" type="video/mp4">
+              <a href="../../../assets/demos/turntable-ball/main.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Forward 100° · Two knobs · 45.60 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Attempting pickup after one turn</summary>
+            <p>The robot releases the first knob after turning about 45°. It reaches into the hole while the ball is still about 55° away, then times out.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Empty grasp after one turn" poster="../../../assets/demos/turntable-ball/failure-one-knob-then-pickup.webp">
+                <source src="../../../assets/demos/turntable-ball/failure-one-knob-then-pickup.mp4" type="video/mp4">
+                <a href="../../../assets/demos/turntable-ball/failure-one-knob-then-pickup.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Empty grasp at 19.15 s · Idle wait before timeout omitted</figcaption>
+            </figure>
+          </details>
+        </details>
+        <details class="doc-layout-replay" id="layout-short" name="layout">
+          <summary>Forward 30° · One knob</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Forward 30° · One knob" poster="../../../assets/demos/turntable-ball/short.webp">
+              <source src="../../../assets/demos/turntable-ball/short.mp4" type="video/mp4">
+              <a href="../../../assets/demos/turntable-ball/short.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Forward 30° · One knob · 32.00 s at real speed</figcaption>
+          </figure>
+        </details>
+        <details class="doc-layout-replay" id="layout-mirror" name="layout">
+          <summary>Reverse 100° · Two knobs</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Reverse 100° · Two knobs" poster="../../../assets/demos/turntable-ball/mirror.webp">
+              <source src="../../../assets/demos/turntable-ball/mirror.mp4" type="video/mp4">
+              <a href="../../../assets/demos/turntable-ball/mirror.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Reverse 100° · Two knobs · 45.60 s at real speed</figcaption>
+          </figure>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Take the ball out of the clear box and place it in the tray next to it.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>The ball sits in an off-center pocket on a 45 cm turntable with six equally spaced knobs. The fixed clear lid has one pickup hole. A guard covers the knobs except at a single window, which gives the gripper about 71° of travel. The rotor stays in place when the robot releases a knob.</p>
+        <p>In the main layout, the ball starts 100° from the hole in the forward direction. The robot releases the first knob near the end of the window and grasps the next knob as it enters. The mirrored layout reverses the shorter route. In the 30° layout, one grasp is enough to align the ball.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>120 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The evaluation records whether the ball rests in the tray for at least 0.4 seconds and whether the robot turned the disk using two different knobs in sequence. A knob counts when the robot grips it with both fingers and turns the disk by at least 5°.</p>
+        <p>The main and mirrored layouts require two different knobs and a stable placement. The 30° layout accepts a stable placement after using one knob.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>
