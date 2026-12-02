@@ -98,6 +98,20 @@ globalThis.benchmark = {
       url: "doc/sim-tasks/center-ball/",
     },
     {
+      name: "Square Tilt Maze",
+      category: "Motion & Timing",
+      platform: "Simulation",
+      description: "Tilt a square platform by its handle to guide a ball through six turns into the green pocket.",
+      url: "doc/sim-tasks/tilt-maze-square/",
+    },
+    {
+      name: "Hexagonal Tilt Maze",
+      category: "Motion & Timing",
+      platform: "Simulation",
+      description: "Tilt a hexagonal platform by its handle to guide a ball through six turns into the green pocket.",
+      url: "doc/sim-tasks/tilt-maze-hexagon/",
+    },
+    {
       name: "Remove a Paper Roll and Spindle",
       category: "Tools & Mechanisms",
       platform: "Simulation",

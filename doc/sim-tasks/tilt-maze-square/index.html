@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tilt a square platform by its handle to guide a ball through six turns into the green pocket.">
+  <title>Square Tilt Maze</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css">
+  <link rel="stylesheet" href="../../doc.css">
+  <script src="../../../benchmark.js" defer></script>
+  <script src="../../doc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="page-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"></span><span data-project-name>Benchmark</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Documentation</a>
+        <a href="../../../#tasks">Tasks</a>
+        <a href="../../../#leaderboard">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-sidebar" data-doc-sidebar></aside>
+    <aside class="doc-toc" data-doc-toc></aside>
+    <main class="doc-main" id="main">
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <a href="../">Simulation Tasks</a>
+      </nav>
+      <h1>Square Tilt Maze</h1>
+      <p class="doc-lede">Tilt a square platform by its handle to guide a ball through six turns into the green pocket.</p>
+
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-tilt-maze-square" name="layout" open>
+          <summary>Guide the ball into the green pocket</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="720"
+                   aria-label="Expert replay · Square Tilt Maze" poster="../../../assets/demos/tilt-maze-square/tilt-maze-square.webp">
+              <source src="../../../assets/demos/tilt-maze-square/tilt-maze-square.mp4" type="video/mp4">
+              <a href="../../../assets/demos/tilt-maze-square/tilt-maze-square.mp4">Download the replay</a>
+            </video>
+            <figcaption>Expert replay · Ball settles in the pocket · 23.40 s at real speed</figcaption>
+          </figure>
+          <details class="doc-comparison">
+            <summary>Failure example · Tilting too far mid-maze</summary>
+            <p>The robot follows the successful run through the first turns. It tilts too far at the third turn, and the ball rolls off the open edge while the robot still holds the handle.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="720"
+                     aria-label="Same starting layout · Ball rolls off the platform" poster="../../../assets/demos/tilt-maze-square/failure-ball-off-platform.webp">
+                <source src="../../../assets/demos/tilt-maze-square/failure-ball-off-platform.mp4" type="video/mp4">
+                <a href="../../../assets/demos/tilt-maze-square/failure-ball-off-platform.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Ball rolls off at 13.23 s · Real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+      </section>
+      <section aria-labelledby="task-instruction">
+        <h2 id="task-instruction">Task instruction</h2>
+        <p>Grip the blue handle with both fingers. Tilt the platform to roll the ball out of the shallow orange pocket, steer it around the walls, and let it settle in the deep green pocket while keeping hold of the handle.</p>
+      </section>
+      <section aria-labelledby="scene">
+        <h2 id="scene">Scene and variations</h2>
+        <p>The square platform is 43 cm on each side. Its three staggered walls form a six-turn route between the orange start pocket and the green goal pocket. The platform tilts about two axes, and its outer edges are open.</p>
+        <dl class="doc-specs">
+          <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
+          <div><dt>Robot</dt><dd>Franka Panda</dd></div>
+          <div><dt>Episode budget</dt><dd>120 simulation seconds</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="scoring">
+        <h2 id="scoring">Scoring</h2>
+        <p>The robot must grip the handle as the ball leaves the start. The run succeeds if the ball rests against the floor of the green pocket below the rim for at least 0.35 seconds while the robot holds the handle.</p>
+        <p>The run fails if the ball rolls off the platform, the robot touches the ball, or the grip is lost for 0.15 seconds after the ball leaves the start. The robot has 120 seconds to complete the task.</p>
+      </section>
+      <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
+    </main>
+  </div>
+</body>
+</html>
