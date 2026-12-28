@@ -36,15 +36,33 @@
       <h1>Tool Push</h1>
       <p class="doc-lede">Use a stick to steer the orange block through an S-shaped route around two pits. Finish with the block aligned inside the green target beyond the robot’s reach.</p>
 
-      <figure class="doc-demo">
-        <video controls playsinline preload="none" width="1280" height="960"
-               aria-label="Expert simulation replay of Tool Push"
-               poster="../../../assets/tasks/tool-push.jpg?v=slalom1">
-          <source src="../../../assets/tasks/tool-push.mp4?v=slalom1" type="video/mp4">
-          <a href="../../../assets/tasks/tool-push.mp4?v=slalom1">Download the replay</a>
-        </video>
-        <figcaption>Expert replay at 5× speed · 100/100 points. The clock shows simulation time.</figcaption>
-      </figure>
+      <section aria-labelledby="expert-replays">
+        <h2 id="expert-replays">Expert replays</h2>
+        <details class="doc-layout-replay" id="layout-tool-push" name="layout" open>
+          <summary>Guide the block around both pits</summary>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="960"
+                   aria-label="Expert simulation replay of Tool Push"
+                   poster="../../../assets/tasks/tool-push.jpg?v=slalom1">
+              <source src="../../../assets/tasks/tool-push.mp4?v=slalom1" type="video/mp4">
+              <a href="../../../assets/tasks/tool-push.mp4?v=slalom1">Download the replay</a>
+            </video>
+            <figcaption>Expert replay at 5× speed · 100/100 points. The clock shows simulation time.</figcaption>
+          </figure>
+          <details class="doc-comparison" id="failure-straight-push">
+            <summary>Failure example · Pushing straight toward the target</summary>
+            <p>GPT-6.3 Astra receives only the task instruction “Use the stick to push the orange block into the green target area.” It grasps and lifts the stick, then pushes the block straight into the first pit. The model sees no route hints or scores during the run.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="960"
+                     aria-label="Same starting layout · Block falls into the first pit" poster="../../../assets/demos/tool-push/failure-straight-push.webp">
+                <source src="../../../assets/demos/tool-push/failure-straight-push.mp4" type="video/mp4">
+                <a href="../../../assets/demos/tool-push/failure-straight-push.mp4">Download the replay</a>
+              </video>
+              <figcaption>Same starting layout · Block falls into pit A at 12.2 s · 8.29/100 points · Real speed</figcaption>
+            </figure>
+          </details>
+        </details>
+      </section>
 
       <section aria-labelledby="overview">
         <h2 id="overview">Overview</h2>
