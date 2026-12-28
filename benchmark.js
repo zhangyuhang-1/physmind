@@ -45,7 +45,7 @@ globalThis.benchmark = {
       name: "Tool Push",
       category: "Tools & Mechanisms",
       platform: "Simulation",
-      description: "Grasp a stick and use it to push a block into a target beyond the robot’s reach.",
+      description: "Use a stick to push a block around a pit and into a target beyond the robot’s reach.",
       url: "doc/sim-tasks/tool-push/",
     },
     {
