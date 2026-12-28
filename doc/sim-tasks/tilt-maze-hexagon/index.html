@@ -46,7 +46,7 @@
               <source src="../../../assets/demos/tilt-maze-hexagon/tilt-maze-hexagon.mp4" type="video/mp4">
               <a href="../../../assets/demos/tilt-maze-hexagon/tilt-maze-hexagon.mp4">Download the replay</a>
             </video>
-            <figcaption>Expert replay · Ball settles in the pocket · 24.85 s at real speed</figcaption>
+            <figcaption>Expert replay · 3 walls and a stable finish · 100/100 · 24.85 s at real speed</figcaption>
           </figure>
           <details class="doc-comparison">
             <summary>Failure example · Tilting too far mid-maze</summary>
@@ -57,9 +57,32 @@
                 <source src="../../../assets/demos/tilt-maze-hexagon/failure-ball-off-platform.mp4" type="video/mp4">
                 <a href="../../../assets/demos/tilt-maze-hexagon/failure-ball-off-platform.mp4">Download the replay</a>
               </video>
-              <figcaption>Same starting layout · Ball rolls off at 15.86 s · Real speed</figcaption>
+              <figcaption>Same starting layout · 1 wall passed · 25/100 · Ball rolls off at 15.86 s · Real speed</figcaption>
             </figure>
           </details>
+        </details>
+      </section>
+      <section aria-labelledby="astra-test">
+        <h2 id="astra-test">GPT-6.3 Astra blind test</h2>
+        <p>The only task instruction was “Tilt the maze platform to roll the ball into the green pocket.” The model received camera images and robot state, with no route hints, scoring rules or live scores.</p>
+        <dl class="doc-specs">
+          <div><dt>Result</dt><dd>0/100 · 0 of 3 walls passed · One trial</dd></div>
+          <div><dt>Elapsed time</dt><dd>About 40.36 s, including model responses</dd></div>
+          <div><dt>API wait time</dt><dd>36.224 s across 5 calls</dd></div>
+          <div><dt>Simulation time</dt><dd>4.25 s</dd></div>
+        </dl>
+        <p>Elapsed time is estimated from test launch to the saved result. The simulation pauses during API calls. Replay and video export time are excluded.</p>
+        <details class="doc-comparison" id="astra-failure">
+          <summary>Failure example · Ball moves before a secure grasp</summary>
+          <p>The robot closes the gripper and attempts to lift the handle. The ball leaves the start without both finger pads making contact with the handle.</p>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="768"
+                   aria-label="GPT-6.3 Astra · Ball moves before a secure grasp" poster="../../../assets/demos/tilt-maze-hexagon/failure-astra63.webp">
+              <source src="../../../assets/demos/tilt-maze-hexagon/failure-astra63.mp4" type="video/mp4">
+              <a href="../../../assets/demos/tilt-maze-hexagon/failure-astra63.mp4">Download the replay</a>
+            </video>
+            <figcaption>External and wrist cameras · 4.25 s of simulation at real speed · Final frame held</figcaption>
+          </figure>
         </details>
       </section>
       <section aria-labelledby="task-instruction">
@@ -77,6 +100,8 @@
       </section>
       <section aria-labelledby="scoring">
         <h2 id="scoring">Scoring</h2>
+        <p>Each of the three walls is worth 25 points. A wall counts once when the ball’s center crosses its far edge toward the goal along the platform’s local Y axis. Rolling back does not remove points, and crossing the same wall again earns no extra credit.</p>
+        <p>Passing all three walls earns 75 points. A stable finish in the green pocket adds the last 25 points. Failed runs keep the points earned for passing walls.</p>
         <p>The robot must grip the handle as the ball leaves the start. The run succeeds if the ball rests against the floor of the green pocket below the rim for at least 0.35 seconds while the robot holds the handle.</p>
         <p>The run fails if the ball rolls off the platform, the robot touches the ball, or the grip is lost for 0.15 seconds after the ball leaves the start. The robot has 120 seconds to complete the task.</p>
       </section>
