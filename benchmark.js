@@ -45,7 +45,7 @@ globalThis.benchmark = {
       name: "Tool Push",
       category: "Tools & Mechanisms",
       platform: "Simulation",
-      description: "Use a stick to push a block around a pit and into a target beyond the robot’s reach.",
+      description: "Guide a rectangular block around two staggered pits with a stick. Earn up to 100 points for progress, alignment and a stable finish.",
       url: "doc/sim-tasks/tool-push/",
     },
     {

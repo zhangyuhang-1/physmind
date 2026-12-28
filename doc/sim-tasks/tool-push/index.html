@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Use a stick to guide the orange block around a pit and into the green target beyond the robot’s reach.">
+  <meta name="description" content="Use a stick to steer the orange block through an S-shaped route around two pits. Finish with the block aligned inside the green target beyond the robot’s reach.">
   <title>Tool Push</title>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../site.css">
   <link rel="stylesheet" href="../../doc.css">
-  <script src="../../../benchmark.js?v=a8ef80f8bf04" defer></script>
+  <script src="../../../benchmark.js?v=fdc9d6bcff86" defer></script>
   <script src="../../doc.js" defer></script>
 </head>
 <body>
@@ -34,16 +34,16 @@
         <a href="../">Simulation Tasks</a>
       </nav>
       <h1>Tool Push</h1>
-      <p class="doc-lede">Use a stick to guide the orange block around a pit and into the green target beyond the robot’s reach.</p>
+      <p class="doc-lede">Use a stick to steer the orange block through an S-shaped route around two pits. Finish with the block aligned inside the green target beyond the robot’s reach.</p>
 
       <figure class="doc-demo">
         <video controls playsinline preload="none" width="1280" height="960"
                aria-label="Expert simulation replay of Tool Push"
-               poster="../../../assets/tasks/tool-push.jpg?v=pit2">
-          <source src="../../../assets/tasks/tool-push.mp4?v=pit2" type="video/mp4">
-          <a href="../../../assets/tasks/tool-push.mp4?v=pit2">Download the replay</a>
+               poster="../../../assets/tasks/tool-push.jpg?v=slalom1">
+          <source src="../../../assets/tasks/tool-push.mp4?v=slalom1" type="video/mp4">
+          <a href="../../../assets/tasks/tool-push.mp4?v=slalom1">Download the replay</a>
         </video>
-        <figcaption>Expert replay at 5× speed, 22.5 seconds.</figcaption>
+        <figcaption>Expert replay at 5× speed · 100/100 points. The clock shows simulation time.</figcaption>
       </figure>
 
       <section aria-labelledby="overview">
@@ -52,7 +52,10 @@
           <div><dt>Platform</dt><dd>MuJoCo simulation</dd></div>
           <div><dt>Robot</dt><dd>Franka Panda</dd></div>
           <div><dt>Tool</dt><dd>70 cm stick</dd></div>
-          <div><dt>Pit</dt><dd>18 × 20 cm opening, 18 cm deep</dd></div>
+          <div><dt>Block</dt><dd>7.6 × 4.4 cm footprint, initially rotated 20°</dd></div>
+          <div><dt>Pits</dt><dd>8 × 37 cm and 8 × 44.5 cm, both 18 cm deep</dd></div>
+          <div><dt>Channel</dt><dd>12 cm wide</dd></div>
+          <div><dt>Target</dt><dd>10 × 8.4 cm</dd></div>
           <div><dt>Episode budget</dt><dd>160 simulation seconds</dd></div>
         </dl>
       </section>
@@ -61,15 +64,27 @@
         <h2 id="detailed-instruction">Detailed Instruction</h2>
         <ol>
           <li>Grasp the stick and lift it clear of the table.</li>
-          <li>Use the stick to push the block around either side of the pit and into the green target. The robot’s hand and arm must stay clear of the block.</li>
+          <li>Push the block around the near end of pit A. Cross the narrow strip of wood between the pits, then pass the far end of pit B.</li>
+          <li>Move the entire block into the target. Align its long side with the long edge of the table to within 8°.</li>
           <li>Withdraw the stick and leave the block upright and stable inside the target.</li>
         </ol>
       </section>
 
       <section aria-labelledby="scoring">
         <h2 id="scoring">Scoring</h2>
-        <p>A successful run includes at least 10 cm of motion driven by the stick. The block must rest entirely within the target, upright and low-speed for at least 0.5 seconds after the tool is withdrawn.</p>
-        <p>The run fails if the robot touches the block directly or the block falls into the pit or off the table.</p>
+        <p>The evaluator keeps the best progress reached in each stage. The stages must be completed in order. Repeating an action earns no extra points.</p>
+        <dl class="doc-specs">
+          <div><dt>5 points</dt><dd>Grasp the stick.</dd></div>
+          <div><dt>5 points</dt><dd>Lift the entire stick more than 2.5 cm above the table.</dd></div>
+          <div><dt>10 points</dt><dd>Move the block 10 cm with the held stick. Credit is capped by displacement from the start.</dd></div>
+          <div><dt>20 points</dt><dd>Clear pit A on the near side.</dd></div>
+          <div><dt>15 points</dt><dd>Cross the channel to reach the far lane.</dd></div>
+          <div><dt>20 points</dt><dd>Clear pit B on the far side.</dd></div>
+          <div><dt>15 points</dt><dd>Fit and align the block inside the target.</dd></div>
+          <div><dt>10 points</dt><dd>Withdraw the stick and keep the block upright and moving slower than 1.5 cm/s for 0.5 continuous seconds.</dd></div>
+        </dl>
+        <p>Motion earns partial credit as the block approaches the next checkpoint. The evaluator accounts for the rotated footprint and pauses progress while the block overhangs a pit. Success requires all 100 points.</p>
+        <p>Timing out preserves the score. Dropping the stick allows another grasp. A fall into a pit or off the table ends the run with 70% of the earned score. Direct robot contact with the block ends the run with zero points.</p>
       </section>
     </main>
   </div>
