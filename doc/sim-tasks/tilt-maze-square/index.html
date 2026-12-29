@@ -65,16 +65,36 @@
       <section aria-labelledby="astra-test">
         <h2 id="astra-test">GPT-6.3 Astra blind test</h2>
         <p>The only task instruction was “Tilt the maze platform to roll the ball into the green pocket.” The model received camera images and robot state, with no route hints, scoring rules or live scores.</p>
+        <p>Group D · One trial with a 100-call limit. Every 0.1 s of simulation, Astra received three frames from each camera and chose an action for the next two control steps (20 Hz).</p>
         <dl class="doc-specs">
-          <div><dt>Result</dt><dd>0/100 · 0 of 3 walls passed · One trial</dd></div>
+          <div><dt>Outcome</dt><dd>Failure · Ball rolls off before the first wall</dd></div>
+          <div><dt>Progress</dt><dd>0/100 · 0 of 3 walls passed</dd></div>
+          <div><dt>Elapsed time</dt><dd>288.79 s, including model responses</dd></div>
+          <div><dt>API wait time</dt><dd>270.769 s across 38 calls</dd></div>
+          <div><dt>Simulation time</dt><dd>3.80 s</dd></div>
+        </dl>
+        <p>The simulation pauses during API calls. Elapsed time includes environment setup and the trial. It excludes replay and video export.</p>
+        <details class="doc-comparison" id="astra-failure">
+          <summary>Failure example · Ball rolls off before the first wall</summary>
+          <p>The robot grasps the handle at 2.67 s. The ball leaves the orange pocket at 3.16 s and rolls off the open edge at 3.77 s.</p>
+          <figure class="doc-demo">
+            <video controls playsinline preload="none" width="1280" height="768"
+                   aria-label="GPT-6.3 Astra · Group D · Ball rolls off before the first wall" poster="../../../assets/demos/tilt-maze-square/astra63-d.webp">
+              <source src="../../../assets/demos/tilt-maze-square/astra63-d.mp4" type="video/mp4">
+              <a href="../../../assets/demos/tilt-maze-square/astra63-d.mp4">Download the replay</a>
+            </video>
+            <figcaption>External and wrist cameras · 3.80 s of simulation at real speed · Final frame held</figcaption>
+          </figure>
+        </details>
+        <details class="doc-comparison">
+          <summary>Earlier blind test · Previous grip rule</summary>
+          <p>The ball rolled off the platform after 4.32 s.</p>
+        <dl class="doc-specs">
+          <div><dt>Progress</dt><dd>0/100 · 0 of 3 walls passed · One trial</dd></div>
           <div><dt>Elapsed time</dt><dd>About 44.60 s, including model responses</dd></div>
           <div><dt>API wait time</dt><dd>40.555 s across 4 calls</dd></div>
           <div><dt>Simulation time</dt><dd>4.35 s</dd></div>
         </dl>
-        <p>Elapsed time is estimated from test launch to the saved result. The simulation pauses during API calls. Replay and video export time are excluded.</p>
-        <details class="doc-comparison" id="astra-failure">
-          <summary>Failure example · Ball rolls off the starting edge</summary>
-          <p>The gripper closes on the handle, but the platform is already tilted. The ball leaves the orange pocket and rolls off the edge before it reaches the first wall.</p>
           <figure class="doc-demo">
             <video controls playsinline preload="none" width="1280" height="768"
                    aria-label="GPT-6.3 Astra · Ball rolls off the starting edge" poster="../../../assets/demos/tilt-maze-square/failure-astra63.webp">
@@ -87,7 +107,7 @@
       </section>
       <section aria-labelledby="task-instruction">
         <h2 id="task-instruction">Task instruction</h2>
-        <p>Grip the blue handle with both fingers. Tilt the platform to roll the ball out of the shallow orange pocket, steer it around the walls, and let it settle in the deep green pocket while keeping hold of the handle.</p>
+        <p>Grip the blue handle with both fingers. Tilt the platform to roll the ball out of the shallow orange pocket, steer it around the walls, and let it settle in the deep green pocket.</p>
       </section>
       <section aria-labelledby="scene">
         <h2 id="scene">Scene and variations</h2>
@@ -101,9 +121,9 @@
       <section aria-labelledby="scoring">
         <h2 id="scoring">Scoring</h2>
         <p>Each of the three walls is worth 25 points. A wall counts once when the ball’s center crosses its far edge toward the goal along the platform’s local X axis. Rolling back does not remove points, and crossing the same wall again earns no extra credit.</p>
-        <p>Passing all three walls earns 75 points. A stable finish in the green pocket adds the last 25 points. Failed runs keep the points earned for passing walls.</p>
-        <p>The robot must grip the handle as the ball leaves the start. The run succeeds if the ball rests against the floor of the green pocket below the rim for at least 0.35 seconds while the robot holds the handle.</p>
-        <p>The run fails if the ball rolls off the platform, the robot touches the ball, or the grip is lost for 0.15 seconds after the ball leaves the start. The robot has 120 seconds to complete the task.</p>
+        <p>After all three walls, the ball earns the final 25 points by resting on the floor of the green pocket below the rim for at least 0.35 seconds.</p>
+        <p>Only a fall off the platform ends the run in failure. The robot may release the handle or touch the ball. A fall preserves any points already earned.</p>
+        <p>If the ball stays on the platform until the run ends, the trial succeeds even at 0/100. A run ends at a stable finish after all three walls, a model stop, the call limit, or the 120-second simulation limit.</p>
       </section>
       <p class="doc-media-credit"><a href="../../replay-credits/">Replay credits</a></p>
     </main>
