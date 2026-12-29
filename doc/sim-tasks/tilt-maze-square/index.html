@@ -60,49 +60,31 @@
               <figcaption>Same starting layout · 1 wall passed · 25/100 · Ball rolls off at 13.23 s · Real speed</figcaption>
             </figure>
           </details>
-        </details>
-      </section>
-      <section aria-labelledby="astra-test">
-        <h2 id="astra-test">GPT-6.3 Astra blind test</h2>
-        <p>The only task instruction was “Tilt the maze platform to roll the ball into the green pocket.” The model received camera images and robot state, with no route hints, scoring rules or live scores.</p>
-        <p>Group D · One trial with a 100-call limit. Every 0.1 s of simulation, Astra received three frames from each camera and chose an action for the next two control steps (20 Hz).</p>
-        <dl class="doc-specs">
-          <div><dt>Outcome</dt><dd>Failure · Ball rolls off before the first wall</dd></div>
-          <div><dt>Progress</dt><dd>0/100 · 0 of 3 walls passed</dd></div>
-          <div><dt>Elapsed time</dt><dd>288.79 s, including model responses</dd></div>
-          <div><dt>API wait time</dt><dd>270.769 s across 38 calls</dd></div>
-          <div><dt>Simulation time</dt><dd>3.80 s</dd></div>
-        </dl>
-        <p>The simulation pauses during API calls. Elapsed time includes environment setup and the trial. It excludes replay and video export.</p>
-        <details class="doc-comparison" id="astra-failure">
-          <summary>Failure example · Ball rolls off before the first wall</summary>
-          <p>The robot grasps the handle at 2.67 s. The ball leaves the orange pocket at 3.16 s and rolls off the open edge at 3.77 s.</p>
-          <figure class="doc-demo">
-            <video controls playsinline preload="none" width="1280" height="768"
-                   aria-label="GPT-6.3 Astra · Group D · Ball rolls off before the first wall" poster="../../../assets/demos/tilt-maze-square/astra63-d.webp">
-              <source src="../../../assets/demos/tilt-maze-square/astra63-d.mp4" type="video/mp4">
-              <a href="../../../assets/demos/tilt-maze-square/astra63-d.mp4">Download the replay</a>
-            </video>
-            <figcaption>External and wrist cameras · 3.80 s of simulation at real speed · Final frame held</figcaption>
-          </figure>
-        </details>
-        <details class="doc-comparison">
-          <summary>Earlier blind test · Previous grip rule</summary>
-          <p>The ball rolled off the platform after 4.32 s.</p>
-        <dl class="doc-specs">
-          <div><dt>Progress</dt><dd>0/100 · 0 of 3 walls passed · One trial</dd></div>
-          <div><dt>Elapsed time</dt><dd>About 44.60 s, including model responses</dd></div>
-          <div><dt>API wait time</dt><dd>40.555 s across 4 calls</dd></div>
-          <div><dt>Simulation time</dt><dd>4.35 s</dd></div>
-        </dl>
-          <figure class="doc-demo">
-            <video controls playsinline preload="none" width="1280" height="768"
-                   aria-label="GPT-6.3 Astra · Ball rolls off the starting edge" poster="../../../assets/demos/tilt-maze-square/failure-astra63.webp">
-              <source src="../../../assets/demos/tilt-maze-square/failure-astra63.mp4" type="video/mp4">
-              <a href="../../../assets/demos/tilt-maze-square/failure-astra63.mp4">Download the replay</a>
-            </video>
-            <figcaption>External and wrist cameras · 4.35 s of simulation at real speed · Final frame held</figcaption>
-          </figure>
+          <details class="doc-comparison" id="astra-failure">
+            <summary id="astra-test">Failure example · Ball rolls off before the first wall</summary>
+            <p>GPT-6.3 Astra receives only the task instruction “Tilt the maze platform to roll the ball into the green pocket.” The robot grasps the handle at 2.67 s. The ball leaves the orange pocket at 3.16 s and rolls off the open edge at 3.77 s. The model sees no route hints or scores.</p>
+            <figure class="doc-demo">
+              <video controls playsinline preload="none" width="1280" height="768"
+                     aria-label="GPT-6.3 Astra · Group D · Ball rolls off before the first wall" poster="../../../assets/demos/tilt-maze-square/astra63-d.webp">
+                <source src="../../../assets/demos/tilt-maze-square/astra63-d.mp4" type="video/mp4">
+                <a href="../../../assets/demos/tilt-maze-square/astra63-d.mp4">Download the replay</a>
+              </video>
+              <figcaption>0/100 · 3.80 s simulated · 288.79 s elapsed, including 270.769 s waiting for 38 model calls</figcaption>
+            </figure>
+            <p>Group D uses three frames per camera at each decision. The model chooses an action every 0.1 seconds of simulation, and the robot runs at 20 Hz.</p>
+            <details class="doc-comparison">
+              <summary>Earlier replay · Previous grip rule</summary>
+              <p>The ball rolled off the platform after 4.32 s.</p>
+              <figure class="doc-demo">
+                <video controls playsinline preload="none" width="1280" height="768"
+                       aria-label="GPT-6.3 Astra · Ball rolls off the starting edge" poster="../../../assets/demos/tilt-maze-square/failure-astra63.webp">
+                  <source src="../../../assets/demos/tilt-maze-square/failure-astra63.mp4" type="video/mp4">
+                  <a href="../../../assets/demos/tilt-maze-square/failure-astra63.mp4">Download the replay</a>
+                </video>
+                <figcaption>0/100 · 4.35 s simulated · About 44.60 s elapsed, including 40.555 s waiting for 4 model calls</figcaption>
+              </figure>
+            </details>
+          </details>
         </details>
       </section>
       <section aria-labelledby="task-instruction">
